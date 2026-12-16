@@ -1,0 +1,57 @@
+:root { color-scheme: dark; --ink: #050b1c; --sun: #ffca0b; --cream: #fff9e0; --sky: #004a7c; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--ink); color: var(--cream); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+
+/* Home: one screen, never scrolls. */
+.home, .home body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.home body { background: var(--sky); }
+.art { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.shade { position: fixed; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgb(5 11 28 / .78) 62%, var(--ink)); }
+.stage { position: relative; height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center;
+  padding: max(4vh, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+h1 { width: min(92vw, 720px, 96vh); line-height: 0; transform: rotate(-4deg); }
+h1 img { width: 100%; height: auto; }
+.stores { margin-top: auto; display: flex; gap: 14px; width: min(100%, 480px); }
+.store { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 62px; padding: 8px 14px;
+  border: 3px solid var(--ink); border-radius: 16px; background: var(--cream); color: var(--ink); text-decoration: none; box-shadow: 0 5px 0 var(--ink); }
+.store svg { width: 29px; height: 29px; flex: none; fill: currentColor; }
+.store span { display: grid; line-height: 1.15; text-align: left; white-space: nowrap; }
+.store small { font-size: 13px; font-weight: 600; }
+.store b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+a.store { background: var(--sun); }
+@media (hover: hover) { a.store:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); } }
+.foot { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; font-size: 14px; }
+.foot a { padding: 11px 12px; text-underline-offset: 3px; }
+@media (max-width: 400px) { .stores { gap: 10px; } .store { padding-inline: 6px; gap: 8px; } .store svg { width: 25px; height: 25px; } .store b { font-size: 17px; } }
+@media (max-width: 350px) { .store small { font-size: 12px; } .store b { font-size: 15px; } }
+/* Wide screens: the runner on the right, everything else on the left. */
+@media (min-aspect-ratio: 5/4) {
+  .art { object-position: 100% 42%; }
+  .shade { inset: 0; height: auto; background: linear-gradient(90deg, var(--ink), rgb(5 11 28 / .86) 26%, rgb(5 11 28 / .35) 46%, transparent 62%); }
+  .stage { width: 50%; justify-content: center; padding-left: max(5vw, env(safe-area-inset-left)); padding-right: 0; }
+  h1 { width: min(100%, 110vh); }
+  .stores { margin-top: clamp(20px, 6vh, 64px); width: min(100%, max(480px, 34vw)); }
+  .store { min-height: clamp(54px, 4.4vw, 92px); }
+  .store svg { width: clamp(27px, 2vw, 42px); height: clamp(27px, 2vw, 42px); }
+  .store small { font-size: clamp(13px, .95vw, 19px); }
+  .store b { font-size: clamp(18px, 1.35vw, 28px); }
+}
+@media (max-height: 480px) { .stage { padding-block: 10px; } h1 { width: min(100%, 78vh); } .foot { margin-top: 8px; } .store { min-height: 54px; } }
+
+/* Privacy and terms */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 760px; margin: auto; padding: 18px 20px; }
+.bar img { display: block; width: 150px; height: auto; }
+.bar nav a { display: inline-block; padding: 10px; font-size: 15px; text-underline-offset: 4px; }
+.bar nav a:not([aria-current]) { text-decoration: none; }
+main.text { max-width: 760px; margin: auto; padding: 24px 20px 80px; }
+.text h1 { width: auto; transform: none; font-size: clamp(34px, 7vw, 48px); line-height: 1.05; letter-spacing: -.02em; color: var(--sun); }
+.text h2 { margin: 36px 0 8px; font-size: 22px; line-height: 1.25; }
+.text p, .text li { max-width: 68ch; color: #dfe3ee; }
+.text p + p, .text ul { margin-top: 12px; }
+.text ul { padding-left: 22px; }
+.text li + li { margin-top: 6px; }
+.text .date { margin: 8px 0 24px; color: #a9b3c9; font-size: 15px; }
+.text a { color: #6fd6ff; overflow-wrap: anywhere; }
