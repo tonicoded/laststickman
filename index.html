@@ -1,47 +1,173 @@
 <!doctype html>
-<html lang="en" class="home">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Last Stickman: World Survival</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Survive endless waves on real streets around the world. Find epic weapons, beat bosses and get out alive.">
-<meta name="theme-color" content="#004a7c">
+<meta name="description" content="Survive the horde on the real streets of your own city. Outrun tsunamis, hunt twelve titans and get out alive. Free for iPhone.">
+<meta name="theme-color" content="#050b1c">
+<meta property="og:title" content="Last Stickman: World Survival">
+<meta property="og:description" content="Survive the horde on the real streets of your own city.">
+<meta property="og:image" content="https://laststickman.vercel.app/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/BarlowCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<picture>
-  <source media="(min-aspect-ratio: 5/4)" srcset="img/wide.jpg 1501w, img/wide-2x.jpg 3002w" sizes="max(100vw, 149vh)">
-  <img class="art" src="img/run.jpg" srcset="img/run.jpg 941w, img/run-2x.jpg 1882w" sizes="max(100vw, 56vh)" alt="A blue stickman with a blaster runs along an Amsterdam canal, chased by a red crowd" fetchpriority="high">
-</picture>
-<div class="shade"></div>
-<main class="stage">
-  <h1><img src="img/title.png" width="1100" height="324" alt="Last Stickman: World Survival"></h1>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Last Stickman, back to top"><img src="img/art/title.avif" width="1400" height="700" alt=""></a>
+  <nav aria-label="Main"><a href="#disasters">Disasters</a><a href="#titans">Titans</a><a href="#gear">Gear</a></nav>
+  <button type="button" id="motion" aria-pressed="false" aria-label="Pause all motion"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/><path d="M5 3l12 7-12 7z"/></svg></button>
+  <a class="btn small" href="#stores" data-get>Coming soon</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="poster" aria-hidden="true"><img src="img/art/tall.avif" width="1520" height="2700" alt="" fetchpriority="high"></div>
+  <div class="pitch">
+    <h1><img src="img/art/title.avif" width="1400" height="700" alt="Last Stickman: World Survival" fetchpriority="high"></h1>
+    <p>The streets outside your door just became a survival arena. How long can you last?</p>
+    <div class="go"><a class="btn" href="#stores" data-get>Coming soon</a><a class="btn ghost" href="#gameplay">Watch the gameplay</a></div>
+  </div>
+</section>
+
+<section class="cinema" id="gameplay" aria-labelledby="real">
+  <video data-auto muted loop playsinline preload="none" poster="media/horde.jpg" src="media/horde.mp4" aria-label="Gameplay: a horde closes in around the canals of Amsterdam"></video>
+  <div class="caption">
+    <h2 id="real">This is a real street</h2>
+    <p>Every arena is built from the actual map of the place you play. Swim the canal, vault onto the rooftops or hold the bridge. You steer, your survivor aims.</p>
+    <p class="where">Prinsengracht, Amsterdam</p>
+  </div>
+</section>
+
+<section class="disasters" id="disasters" aria-labelledby="dis">
+  <div class="wide">
+    <h2 id="dis">Then the sky falls</h2>
+    <div class="screen">
+      <video id="clip" muted playsinline preload="none" poster="media/nuke.jpg" aria-label="Gameplay clip of the selected disaster"></video>
+      <div class="tip" aria-live="polite"><strong id="clipName">Nuclear strike</strong><span id="clipCity">New York</span><p id="clipTip">The countdown is short. Board the plane or run clear of the 500 m circle.</p></div>
+    </div>
+    <div class="tabs" role="group" aria-label="Choose a disaster">
+      <button type="button" aria-pressed="true" data-clip="nuke" data-city="New York" data-tip="The countdown is short. Board the plane or run clear of the 500 m circle.">Nuclear strike</button>
+      <button type="button" aria-pressed="false" data-clip="tsunami" data-city="Amsterdam" data-tip="The wave flattens everything. Stand in the green gap, or get on a roof.">Tsunami</button>
+      <button type="button" aria-pressed="false" data-clip="hole" data-city="Paris" data-tip="It swallows the horde first. Run before it reaches you.">Black hole</button>
+      <button type="button" aria-pressed="false" data-clip="ship" data-city="London" data-tip="It parks above your street and opens fire. Dodge the beams.">Alien mothership</button>
+      <button type="button" aria-pressed="false" data-clip="laser" data-city="New York" data-tip="It follows you. Keep moving and lure it straight over the horde.">Orbital laser</button>
+      <button type="button" aria-pressed="false" data-clip="meteor" data-city="Rome" data-tip="Red circles mark the impact. Leave them before the timer closes.">Meteor shower</button>
+      <button type="button" aria-pressed="false" data-clip="twister" data-city="Chicago" data-tip="The wind drags everyone toward the funnel, you included.">Tornado</button>
+    </div>
+  </div>
+</section>
+
+<section class="cinema" id="titans" aria-labelledby="tit">
+  <video data-auto muted loop playsinline preload="none" poster="media/titan.jpg" src="media/titan.mp4" aria-label="Gameplay: fighting the dragon titan Long Wei in Shanghai"></video>
+  <div class="caption">
+    <h2 id="tit">Twelve cities.<br>Twelve titans.</h2>
+    <p>No one kills a titan in a single hunt. But every wound you leave stays, so come back and finish it.</p>
+    <p class="where">Long Wei, Shanghai</p>
+  </div>
+</section>
+
+<section class="titans" aria-label="All titans" style="--tone:#3d9f94">
+  <div class="wide">
+    <div class="arena">
+      <div class="beast" aria-hidden="true"><i id="beast" style="background-image:url(img/art/titan-7.avif)"></i></div>
+      <div class="card" aria-live="polite">
+        <h3 id="tName">Ironclad</h3>
+        <p class="aka" id="tTitle">The Walking Tower</p>
+        <dl><div><dt>Lair</dt><dd id="tCity">New York</dd></div><div><dt>Opens at</dt><dd>Danger <span id="tDanger">30</span></dd></div></dl>
+        <div class="relic"><i id="tGun" style="--n:7" aria-hidden="true"></i><p><strong id="tRelic">Towerlight</strong><span id="tTrait">Blinding solar beam</span></p></div>
+      </div>
+      <div class="phone hunt"><video data-auto muted loop playsinline preload="none" poster="media/hunt.jpg" src="media/hunt.mp4" aria-label="Gameplay: hunting Ironclad in New York"></video></div>
+    </div>
+    <div class="roster" role="group" aria-label="Choose a titan">
+      <button type="button" aria-pressed="false" aria-label="Ix Balam, Rio de Janeiro" data-name="Ix Balam" data-title="Jaguar of the Canopy" data-city="Rio de Janeiro" data-danger="3" data-relic="Junglefang" data-trait="Five clawing bolts" style="--tone:#e08a1e"><i style="background-image:url(img/art/titan-0.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Grimspire, Paris" data-name="Grimspire" data-title="Gargoyle King" data-city="Paris" data-danger="5" data-relic="Nightwing" data-trait="Homing shadow bats" style="--tone:#8a72c8"><i style="background-image:url(img/art/titan-1.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Anubrax, Cairo" data-name="Anubrax" data-title="Judge of the Dead" data-city="Cairo" data-danger="8" data-relic="Sunstaff" data-trait="Three burning sunbeams" style="--tone:#d9a21b"><i style="background-image:url(img/art/titan-2.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Asterion, Athens" data-name="Asterion" data-title="Bull of the Maze" data-city="Athens" data-danger="11" data-relic="Labyrinth" data-trait="Crushing shockwaves" style="--tone:#c25a2c"><i style="background-image:url(img/art/titan-3.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Kukulkan, Mexico City" data-name="Kukulkan" data-title="The Feathered Storm" data-city="Mexico City" data-danger="15" data-relic="Quetzal" data-trait="Storm of homing feathers" style="--tone:#12a56c"><i style="background-image:url(img/art/titan-4.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Oni Shogun, Kyoto" data-name="Oni Shogun" data-title="The Unbroken Blade" data-city="Kyoto" data-danger="20" data-relic="Onibane" data-trait="Piercing crescent blades" style="--tone:#d0203a"><i style="background-image:url(img/art/titan-5.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Hrimgar, Oslo" data-name="Hrimgar" data-title="Frost Jötunn" data-city="Oslo" data-danger="25" data-relic="Frostfang" data-trait="Four freezing lances" style="--tone:#4a9fe0"><i style="background-image:url(img/art/titan-6.avif)"></i></button>
+      <button type="button" aria-pressed="true" aria-label="Ironclad, New York" data-name="Ironclad" data-title="The Walking Tower" data-city="New York" data-danger="30" data-relic="Towerlight" data-trait="Blinding solar beam" style="--tone:#3d9f94"><i style="background-image:url(img/art/titan-7.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Yeti Khan, Kathmandu" data-name="Yeti Khan" data-title="Terror of the Peaks" data-city="Kathmandu" data-danger="36" data-relic="Avalanche" data-trait="Boulders that flatten" style="--tone:#7fb2dc"><i style="background-image:url(img/art/titan-8.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Nagaroth, Bangkok" data-name="Nagaroth" data-title="The Three-Headed" data-city="Bangkok" data-danger="42" data-relic="Trihydra" data-trait="Six venom streams" style="--tone:#8245d0"><i style="background-image:url(img/art/titan-9.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Long Wei, Shanghai" data-name="Long Wei" data-title="Emperor Dragon" data-city="Shanghai" data-danger="50" data-relic="Dragonfire" data-trait="Five exploding flames" style="--tone:#e03018"><i style="background-image:url(img/art/titan-10.avif)"></i></button>
+      <button type="button" aria-pressed="false" aria-label="Abyssar, Sydney" data-name="Abyssar" data-title="What Sleeps Below" data-city="Sydney" data-danger="60" data-relic="Abyss" data-trait="Seven homing black holes" style="--tone:#1496a8"><i style="background-image:url(img/art/titan-11.avif)"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="modes" aria-labelledby="mod">
+  <div class="wide">
+    <h2 id="mod">Pick your fight</h2>
+    <div class="three">
+      <article><div class="phone"><video data-auto muted loop playsinline preload="none" poster="media/endless.jpg" src="media/endless.mp4" aria-label="Gameplay: Endless mode in New York"></video></div>
+        <h3>Endless</h3><p>Start with a pistol. Loot, level up and hold on for one more wave. It only gets worse.</p></article>
+      <article><div class="phone"><video data-auto muted loop playsinline preload="none" poster="media/mission.jpg" src="media/mission.mp4" aria-label="Gameplay: a World Domination mission in Paris"></video></div>
+        <h3>World Domination</h3><p>Free 25 cities, district by district. Reach the exit and your loot is safe. Fall, and it is gone.</p></article>
+      <article><div class="phone"><video data-auto muted loop playsinline preload="none" poster="media/flight.jpg" src="media/flight.mp4" aria-label="Gameplay: boarding a plane to another city"></video></div>
+        <h3>Catch a flight</h3><p>Reach the airport before it closes and take your run to any city, island or landmark on earth.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="gear" id="gear" aria-labelledby="gea">
+  <div class="wide top">
+    <h2 id="gea">Bring bigger guns</h2>
+    <p>30 blasters and 12 titan relics. Use one long enough and it evolves, all the way to Godform with a charged super shot.</p>
+  </div>
+  <div class="belt" aria-hidden="true"><div><div><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i></div><div><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i></div></div></div>
+  <div class="wide">
+    <h3>30 skins. Be whoever survives.</h3>
+    <ul class="skins" tabindex="0" aria-label="A selection of skins">
+      <li><i style="--n:0"></i><span>Classic</span></li>
+      <li><i style="--n:1"></i><span>Shadow</span></li>
+      <li><i style="--n:2"></i><span>Panda</span></li>
+      <li><i style="--n:3"></i><span>Ronin</span></li>
+      <li><i style="--n:4"></i><span>Mecha</span></li>
+      <li><i style="--n:5"></i><span>Bones</span></li>
+      <li><i style="--n:6"></i><span>Inferno</span></li>
+      <li><i style="--n:7"></i><span>Astro</span></li>
+      <li><i style="--n:8"></i><span>Solar</span></li>
+      <li><i style="--n:9"></i><span>Pumpkin</span></li>
+      <li><i style="--n:10"></i><span>Volt</span></li>
+      <li><i style="--n:11"></i><span>Zombie</span></li>
+      <li><i style="--n:12"></i><span>Monarch</span></li>
+      <li><i style="--n:13"></i><span>Echo</span></li>
+      <li><i style="--n:14"></i><span>Phantom</span></li>
+      <li><i style="--n:15"></i><span>Deep Diver</span></li>
+      <li><i style="--n:16"></i><span>Sentinel</span></li>
+    </ul>
+    <h3>14 abilities. Bring two.</h3>
+    <div class="skills" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i></div>
+  </div>
+</section>
+
+</main>
+
+<footer id="stores">
+  <img class="roof" src="img/art/roof.avif" width="853" height="1844" loading="lazy" alt="" aria-hidden="true">
+  <div class="end">
+  <h2>The city needs you</h2>
+  <p>Free to play, with ads. No in-app purchases and no account.</p>
   <!-- Paste the store links between the quotes. An empty link shows "Coming soon". -->
   <div class="stores" data-ios="" data-android="">
     <div class="store" data-os="ios">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.94c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
       <span><small>Coming soon</small><b>App Store</b></span>
     </div>
-    <div class="store" data-os="android">
+    <div class="store" data-os="android" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00a0d8" d="M3.6 2.3c-.3.3-.4.7-.4 1.3v16.8c0 .6.1 1 .4 1.3l9.3-9.7z"/><path fill="#f5a800" d="m16 15.1-3.1-3.1L16 8.9l3.7 2.1c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ff3a44" d="M16 15.1 12.9 12l-9.3 9.7c.4.4.9.4 1.6.1z"/><path fill="#00b85a" d="M16 8.9 5.2 2.2c-.6-.4-1.2-.3-1.6.1l9.3 9.7z"/></svg>
       <span><small>Coming soon</small><b>Google Play</b></span>
     </div>
   </div>
   <nav class="foot" aria-label="Legal"><a href="privacy/index.html">Privacy</a><a href="terms/index.html">Terms</a><a href="mailto:anthonyvvza@gmail.com">Contact</a></nav>
-</main>
-<script>
-for (const box of document.querySelectorAll('.store')) {
-  const url = box.parentElement.dataset[box.dataset.os];
-  if (!url) continue;
-  const link = document.createElement('a');
-  link.className = 'store';
-  link.href = url;
-  link.append(...box.childNodes);
-  link.querySelector('small').textContent = box.dataset.os === 'ios' ? 'Download on' : 'Get it on';
-  box.replaceWith(link);
-}
-</script>
+  <p class="credit">All footage is captured in the game, played by a bot. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, © <a href="https://openmaptiles.org">OpenMapTiles</a>, <a href="https://openfreemap.org">OpenFreeMap</a>.</p>
+  </div>
+</footer>
+<script src="site.js" defer></script>
 </body>
 </html>
